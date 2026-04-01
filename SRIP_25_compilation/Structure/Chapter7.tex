@@ -1,0 +1,73 @@
+
+\chapter{American Mathematical Monthly \#12511}
+
+\begin{center}
+  Helada Katute, Kavya Rajesh, and Sarah Zhou \\
+  \texttt{katute26h@ncssm.edu},
+  \texttt{rajesh26k@ncssm.edu},
+  \texttt{zhou26s@ncssm.edu}
+\end{center}
+
+\section*{Problem Statement}
+\textbf{12511. }\textit{Proposed by Tran Quang Hung, Hanoi, Vietnam.} Given a triangle $T$ with sides of length $a$, $b$, and $c$, let $P$ be a point chosen uniformly at random inside $T$. In terms of $a$, $b$, and $c$, what is the probability that the distances from $P$ to the sides of $T$ are the lengths of the sides of some triangle?
+\section*{Solution}
+
+Consider the case where $T$ is not obtuse. Let $a^\prime$, $b^\prime$, and $c^\prime$ be the three lengths from $a$, $b$, and $c$ to the point $P$. Let $A_T$ be the area of $T$.
+
+\begin{figure}[h!]
+\includegraphics[scale=0.25]{images_12511/area_derivation.png}
+\centering
+\caption{Triangle $T$}
+\end{figure}
+
+The lengths $a^\prime$, $b^\prime$, $c^\prime$ are altitudes of triangles $\triangle PBC$, $\triangle PAC$, $\triangle PAB$, respectively. $A_T$ can be found by summing the areas of these three triangles.
+\begin{align} 
+ A_T &= \frac 12 aa^\prime + \frac 12 bb^\prime + \frac 12 cc^\prime \notag \\ \implies
+& \label{3D} aa^\prime+bb^\prime+cc^\prime=2A_T 
+\end{align}
+
+ When graphed in the first octant of $a^\prime b^\prime c^\prime$-space, this equation yields a plane, $T^\prime$. Restricting this graph using the triangle inequality $a^\prime+b^\prime\ge c^\prime \ge |a^\prime-b^\prime|$ yields the feasible region $S$ inside the triangle, which represents possible locations of $P$ where $a^\prime$, $b^\prime$, and $c^\prime$ form the sides of a triangle. Intersecting the bounded plane with three linear inequalities, where any two of them are not parallel, forms a convex polygon with exactly three vertices. Therefore, $S$ must be a triangle. \\
+
+The three points where $S$ intersects the boundary of $T^\prime$ --$\left(\frac{2A_T}{a+c},0,\frac{2A_T}{a+c}\right)$, $\left(\frac{2A_T}{a+b}, \frac{2A_T}{a+b}, 0\right)$, and $\left(0, \frac{2A_T}{b+c}, \frac{2A_T}{b+c}\right)$-- each correspond to a point on $T^\prime$ where two of the three triangle inequalities intersect. For example, the last vertex is found as follows: 
+\begin{align*}
+a^\prime=c^\prime-b^\prime, \;a^\prime=b^\prime-c^\prime \implies b^\prime=c^\prime,\; a^\prime=0.
+\end{align*}
+
+Substituting this into Equation (\ref{3D}), we get $$b^\prime(b+c)=2A_T$$ $$b^\prime=c^\prime=\frac{2A_T}{b+c}, a^\prime=0$$ The vertices of the outer triangle $T^\prime$ are $\left(\frac{2A_T}{a},0,0\right)$, $\left(0,\frac{2A_T}{b},0\right)$, and $\left(0,0,\frac{2A_T}{c}\right)$ which can be found by finding the intersections of the equation with each axis.
+
+\begin{figure}[h]
+\includegraphics[scale=0.35]{images_12511/solution_space.png}
+\centering
+
+\caption{Triangle $T^\prime$ and $S$ in the $a^\prime b^\prime c^\prime$ Coordinate Frame}
+
+\end{figure}
+
+
+The probability that the perpendiculars of $T$ form a triangle is $\frac{A_S}{A_{T^\prime}}$. To simplify the calculation of $A_{T^\prime}$ and $A_S$, Equation \ref{3D} is orthogonally projected onto the $a^\prime b^\prime$-plane, preserving ratios of lengths and areas. We can find the coordinates for vertices A, B, C and the three vertices of $S$ by setting all previous z-coordinate values equal to 0. \\
+
+\noindent The shoelace formula is used to calculate the area of the projected solution space:
+\[
+  \frac{1}{2}\left(\left| {\begin{array}{cc}
+    \frac{2A_T}{a+c} & \frac{2A_T}{a+b} \\
+    0 & \frac{2A_T}{a+b} \\
+  \end{array} } \right| + \left| {\begin{array}{cc}
+    \frac{2A_T}{a+b} & 0 \\
+    \frac{2A_T}{a+b} & \frac{2A_T}{b+c} \\
+  \end{array} } \right| + \left| {\begin{array}{cc}
+    0 & \frac{2A_T}{a+c} \\
+    \frac{2A_T}{b+c} & 0 \\
+  \end{array} } \right|\right) \\= 2A_T^2\cdot \frac{2c}{(a+c)(b+c)(a+b)}.
+\]
+The area of the projection of $T^\prime$ is
+$$\frac{2A_T^2}{ab}.$$ \\
+Divide these areas to obtain the final ratio: $$\frac{A_S}{A_{T^\prime}} = \frac{2abc}{(a+b)(b+c)(a+c)}.$$
+
+\noindent This ratio represents the probability that a selected point $P$ is in a location such that $a^\prime$, $b^\prime$, and $c^\prime$ forms a triangle, thus concluding the solution.
+
+\subsubsection*{Alternate Method: 3D Cross Product for Area Ratio}
+To find the area of a triangle in the coordinate plane, choose a vertex of the triangle and form two vectors from that point to the other two vertices. Then, take half the cross-product of these vectors. Therefore, 
+\begin{align*}
+    \frac{A_S}{A_{T^\prime}} &= \frac{\frac{1}{2}\left(\left<\frac{2A_T}{a+b}-\frac{2A_T}{a+c},\;\frac{2A_T}{a+b},\;-\frac{2A_T}{a+c}\right> \times \left<-\frac{2A_T}{a+c}\;,\frac{2A_T}{b+c}\;,\frac{2A_T}{b+c}-\frac{2A_T}{a+c}\right>\right)}{\frac{1}{2}\left(\left<-\frac{2A_T}{a},\;\frac{2A_T}{b},\;0\right> \times \left<-\frac{2A_T}{a},\;0,\;\frac{2A_T}{c}\right>\right)}.
+\end{align*}
+After simplifying, the final ratio is again $$\frac{A_S}{A_{T^\prime}} = \frac{2abc}{(a+b)(b+c)(a+c)}.$$

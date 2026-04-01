@@ -1,0 +1,58 @@
+% !TEX root = ../BookTemplate.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{College Mathematical Journal \#1297}
+
+\begin{center} Silas Munday, Oliver Cuellar, Kate Young, Hiresh Siddan \\ \texttt{munday26s@ncssm.edu, cuellar26o@ncssm.edu, young26k@ncssm.edu, siddan26h@ncssm.edu}
+\end{center}
+\section*{Problem Statement}
+Proposed by Angel Plaza, Universidad de Las Palmas de Gran Canaria, Las Palmas, Spain. \\
+
+Evaluate:
+ \[\lim_{n\to\infty}\sum_{k=1}^{n}\operatorname{arcsinh}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)\]
+
+\section*{Solution}
+
+This problem is solved with the Alternating Series Error Theorem, since the  Maclaurin series of $\operatorname{arcsinh}\left(x\right)$ is the alternating series
+ $$x-\frac{1}{6}x^{3}+\frac{3}{40}x^{5}\ldots=\ \sum_{n=0}^{\infty}\frac{\left(-1\right)^{n}\left(2n\right)!}{4^{n}\left(n!\right)\left(2n+1\right)}x^{\left(2n+1\right)}.$$\\
+Omitting the term where $ n = 1 $ creates the following inequality for error: 
+
+
+
+\begin{align*}
+x-\left|\frac{1}{6}x^{3}\right|\le\operatorname{arcsinh}\left(x\right)\le x+\left|\frac{1}{6}x^{3}\right|, \quad\left|x\right|\le1.
+\end{align*}
+\text{Substituting in $\frac{1}{\sqrt{n^{2}+k^{2}}}$ for $x$ and taking the sum from $k=1$ to $n$:}
+\begin{align*}
+\sum_{k=1}^{n}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}-\left|\frac{1}{6}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)^{3}\right|\right)\le\sum_{k=1}^{n}\operatorname{arcsinh}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)\le\sum_{k=1}^{n}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}+\left|\frac{1}{6}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)^{3}\right|\right).
+\end{align*}
+Distributing the finite sums and taking $\lim_{n\to\infty}$ gives the inequalities:
+
+\begin{align*}
+\lim_{n\to\infty}\left(\sum_{k=1}^{n}\operatorname{arcsinh}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)\right)\ge \lim_{n\to\infty}\left(\sum_{k=1}^{n}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)-\sum_{k=1}^{n}\left(\frac{1}{6}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)^{3}\right)\right),
+\\
+\lim_{n\to\infty}\left(\sum_{k=1}^{n}\operatorname{arcsinh}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)\right)\le \lim_{n\to\infty}\left(\sum_{k=1}^{n}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)+\sum_{k=1}^{n}\left(\frac{1}{6}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)^{3}\right)\right).
+\end{align*}
+
+The two sums can be set up as Riemann sums where there are $n$ intervals of width $\frac{1}{n}$ and sample $x$ values $\frac{k}{n}$ over the interval $[0,1]$,
+
+\begin{align*}
+\sum_{k=1}^{n}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)&=\sum_{k=1}^{n}\left(\frac{1}{\sqrt{1+\left(\frac{k}{n}\right)^{2}}}\right)\cdot\frac{1}{n},
+\\\sum_{k=1}^{n}\left(\frac{1}{6}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)^{3}\right)&=\frac{1}{6n^{2}}\cdot\sum_{k=1}^{n}\left(\frac{1}{\sqrt{1+\left(\frac{k}{n}\right)^{2}}}\right)^{3}\cdot\frac{1}{n}.
+\end{align*}
+Evaluating the individual limits give:
+\begin{align*}
+\lim_{n\to\infty}\sum_{k=1}^{n}\left(\frac{1}{\sqrt{1+\left(\frac{k}{n}\right)^{2}}}\cdot\frac{1}{n}\right)=\int_{0}^{1}\frac{1}{\sqrt{1+x^{2}}}dx=&\operatorname{arcsinh}\left(1\right)-\operatorname{arcsinh}\left(0\right)\ =\ \ln\left(\sqrt{2}+1\right),
+\\
+\lim_{n\to\infty}\sum_{k=1}^{n}\left(\left(\frac{1}{\sqrt{1+\left(\frac{k}{n}\right)^{2}}}\right)^{3}\cdot\frac{1}{n}\right)=&\int_{0}^{1}\left(\frac{1}{1+x^{2}}\right)^{\frac{3}{2}}dx=\frac{\sqrt{2}}{2},
+\\
+\lim_{n\to\infty}\left(\frac{1}{6n^{2}}\right)=& \text{ }0.
+\end{align*}
+Note: Since the individual limits exist, we are able to pass the limits through addition and multiplication
+\\
+
+We squeeze our initial expression to a single value:
+\begin{align*}
+     \ln\left(\sqrt{2}+1\right)-0\cdot\frac{\sqrt{2}}{2}&\le\lim_{n\to\infty}\left(\sum_{k=1}^{n}\operatorname{arcsinh}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)\right)\le\ln\left(\sqrt{2}+1\right)+0\cdot\frac{\sqrt{2}}{2},  
+    \\
+    \ln\left(\sqrt{2}+1\right)&=\lim_{n\to\infty}\left(\sum_{k=1}^{n}\operatorname{arcsinh}\left(\frac{1}{\sqrt{n^{2}+k^{2}}}\right)\right).
+\end{align*}

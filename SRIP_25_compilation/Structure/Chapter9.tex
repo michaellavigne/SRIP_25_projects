@@ -1,0 +1,62 @@
+
+\chapter{American Mathematical Monthly \#12531}
+\begin{center}
+{
+  Hansini Narayanan, Chembia Vanaathirayan, and Alfred Ye\\
+  \texttt{narayanan26h@ncssm.edu}, \texttt{vanaathirayan26c@ncssm.edu},
+  \texttt{ye26a@ncssm.edu}
+}
+\end{center}
+% \author{vanaathirayan26c@ncssm.edu, narayanan26h@ncssm.edu, ye26a@ncssm.edu}
+% \author{Chembia Vanaathirayan, Hansini Narayanan, Alfred Ye}
+\section*{Problem Statement} 
+\textbf{12531.} \textit{Proposed by Bernhard Elsner, Universit\'e de Versailles Saint-Quentin-en-Yvelines, Versailles, France, and Eric F. M\"uller, Villingen-Schwenningen, Germany.} Consider two dice, each marked with distinct real numbers and each having at least two faces. For which $n$ is it possible for each face on the dice to be weighted with a nonzero probability such that the sum of any throw is in $\{1,...,n\}$ and arises with probability $1/n$? Equivalently, find all positive integers $n$ such that there exist two independent nonconstant discrete random variables whose sum is uniformly distributed on $\{1,...,n\}$.
+
+\section*{Solution}
+
+Consider random variables $A$, $B$ with sample spaces that are subsets of $\{0, 1, ..., k-1\}$ and $\{0, 1, ..., m-1\}$, respectively, such that $k+m-2 = n-1$. With their probability generating functions $P(x) = \sum_{j=0}^{k-1} p_j x^j$ and $Q(x) = \sum_{j=0}^{m-1} q_j x^j$, the sum $A+B$ will have the desired uniform distribution precisely when
+
+$$P(x)Q(x)= \frac{1}{n} \left( 1 + x + x^2+... + x^{n-1}\right).$$
+
+The ``all-one polynomial'' $AOP_{n}(x) = 1 + x + x^2 + ... +x^{n-1}$ contains zeroes at all $n^{\mathrm{th}}$ roots of unity excluding $1$, and is the product of all cyclotomic polynomials $\Phi_k(x)$ for $k>1$ that divide $n$. For composite $n=n_1n_2$, the factorizations $AOP_n(x)=\tilde{P}(x)\tilde{Q}(x)$ are achieved by combining cyclotomic factors according to the identity $\Phi_k(x)\Phi_{kp}(x) = \Phi_k(x^p)$ for $p$ prime not dividing $k$. We will drop the tildes for $P$ and $Q$ as we are interested in the factorization of the $AOP_n$, and not the normalized version. For $n=6$, 
+
+\begin{align*}
+AOP_6(x) &= 1 + x + x^2 + x^3 + x^4 + x^5 \\
+&= \prod_{\underset{1<k<n}{k \mid n}} \Phi_k(x) = \Phi_6(x)\Phi_3(x)\Phi_2(x) \\
+& = \Phi_3(x^2)\Phi_2(x) = (1+x^2 + x^4)(1+x) \ \text{ corresponding to } \{A,B\} = \{\{0, 2, 4\},\{0, 1\}\} ,\\
+\text{or } \quad &= \Phi_2(x^3)\Phi_3(x)) = (1 + x^3)(1 + x + x^2) \ \text{ corresponding to } \{A,B\} = \{\{0, 3\},\{0, 1, 2\}\} .
+\end{align*}
+
+For prime $n$, all the roots of unity $n^{\mathrm{th}}$ are primitive and are not shared by any previous cyclotomic polynomial, so $AOP_n(x) = \Phi_n(x)$ when $n$ is prime. Thus, this natural factorization of $AOP_n$ into non-constant cyclotomic factors is unavailable. However, it is left to show that factoring $AOP_n$ in some other way can not result in two valid probability generating functions. 
+
+Let $S = \{ \zeta^j \, | \, j = 1, 2, ..., n-1\}$ where $\zeta = e^{i\frac{2\pi}{n}}$ and let $S_P$ and $S_Q$ be complimentary disjoint subsets of $S$. Then
+$$ P(x) = \prod_{r \in S_P}(x - r)\quad \text{and} \quad Q(x) = \prod_{r \in S_Q}(x - r)$$ give a factorization $P(x)Q(x) = AOP_{n}(x)$. If $P$ and $Q$ are to have real coefficients, then their roots must be assigned to $S_P$ and $S_Q$ in conjugate pairs. Thus, $P$ and $Q$ must be products of quadratic factors of the form $(x - \zeta^j)(x- \zeta^{-j}) = x^2 - 2\mathrm{Re}(\zeta^j)x + 1$. These quadratic factors are palindromes, so $P$ and $Q$, in turn, must be monic palindromes of the form
+
+\begin{align*}
+P(x) &= 1 + p_1 x + p_2 x^2 + ... + p_2x^{k-3} + p_1x^{k-2} + x^{k-1} \\
+\text{and} \quad Q(x) &= 1 + q_1 x + q_2 x^2 + ... + q_2x^{m-3} + q_1x^{m-2} + x^{m-1}.
+\end{align*}
+
+Multiplying $P$ and $Q$ gives the following condition on these coefficients:
+
+\begin{align*}
+AOP_n(x) = \sum_{j=0}^{n-1} x^j = P(x)Q(x) = \sum_{j=0}^{n-1}\left(\sum_{j_1 + j_2 = j}p_{j_1}q_{j_2}\right)x^j \\
+\implies \sum_{j_1 + j_2 = j}p_{j_1}q_{j_2} = 1 \quad \forall  \, j=0, 1, \dots, n-1
+\end{align*}
+
+Assuming WLOG that $k-1=\mathrm{deg}(P) < \mathrm{deg}(Q)$, we take particular interest in the term corresponding to $j=k-1$. Enforcing that $p_0=q_0=p_{k-1}=1$ yields that
+
+\begin{align}
+%1 &= \sum_{j_1 + j_2 = k}p_{j_1}q_{j_2} \\
+%&=p_kq_0 + p_{k-1}q_1 + ... + p_0q_k \\
+\nonumber \sum_{j_1 + j_2 = k-1}p_{j_1}q_{j_2} = 1 &=p_{k-1}q_0 + p_{k-2}q_1 + ... + p_1q_{k-2}+ p_0q_{k-1} \\
+\nonumber &=  1 + p_{k-2}q_1 + ... + p_1q_{k-2}+ q_{k-1} \\
+\label{condition} &\implies p_{k-2}q_1 + ... + p_1q_{k-2}+ q_{k-1} = 0.
+\end{align}
+
+The only way for this to hold while $P$ and $Q$ have non-negative coefficients is for each of these $p_{k-j}q_{j-1}$ to be uniformly $0$. Notably, the aforementioned construction for composite $n=n_1n_2$ achieves precisely this by letting $S_P$ be all non-1 $n_1^{\mathrm{th}}$ roots of unity. This leaves $S_Q = \ds\bigcup_{j=1}^{n_2-1} \left\{\zeta^j, \zeta^{j+n_2}, ...,\zeta^{j+(n_1-1)n_2} \right\}$, which consists of union of rotations of the $n_1^{\mathrm{th}}$ roots of unity. Therefore, the sum of all elements of $S_Q$ is 0 and, furthermore, all $q_j = e_j(S_Q)=0$ for $j\neq n_1, 2n_1, ..., (n_2-1)n_1$, where $e_j$ is the $j^{\mathrm {th}}$ elementary symmetric polynomial.
+
+
+When $n$ is prime, however, no subset of the $n^{th}$ roots of unity can sum to $0$. The coefficients $p_j=e_j(S_P)$ will consist of a sum of $\binom{k-1}{j}$ of the $n^{\mathrm{th}}$ roots of unity, no subset of which can sum to $0$ when $n$ is prime. That is, since $n \nmid \binom{k-1}{j}$, the coefficients $p_j$ are necessarily a partial sum of the $n^{\mathrm{th}}$ roots of unity and, therefore, may not be $0$. The same argument holds for the coefficients of $Q$. This ensures that (\ref{condition}) is only possible when some coefficients are negative, and, therefore, no such $P(x)$ and $Q(x)$ may be valid probability generating functions when $n$ is prime.
+
+More broadly, this line of argumentation reveals that no uniformly distributed sum of discrete random variables $C=A+B$ is possible where $A$ and $B$ are not themselves uniformly distributed. The factorization of $AOP_n$ by any means other than partitioning its roots into to a subgroup-minus-1 of $C_n$ and a union of its cosets (identical to the collision-free construction in terms of cyclotomic factors) will result in negative coefficients. 

@@ -1,0 +1,62 @@
+
+\chapter{College Mathematical Journal \#1298}
+\begin{center}
+Silas Munday, Oliver Cuellar, Kate Young, Hiresh Siddan \\ \texttt{munday26s@ncssm.edu, cuellar26o@ncssm.edu, young26k@ncssm.edu, siddan26h@ncssm.edu}
+\end{center}
+\section*{Problem Statement}
+\textbf{1298.} Proposed by Cezar Lupu, BIMSA, Tsinghua University, Bejing, China. \\
+\\
+Let 
+\begin{math}
+    f:\left[0,1\right]\to\left[0,\infty\right]
+\end{math}
+be continuous. Show that\\
+\[\int_{0}^{1}f^{5}\left(x\right)\, \mathrm d x\ge6\left(\int_{0}^{1}x^{3}f^{2}\left(x\right)\, \mathrm d x\right)\left(\int_{0}^{1}x^{2}f^{3}\left(x\right)\, \mathrm d x\right)\]
+\begin{math}
+\text{where }
+f^{n}\left(x\right)=\left(f\left(x\right)\right)^{n}
+\text{ when }
+n\ge1
+\end{math}
+\section*{Solution}
+H{\"o}lder's inequality  states that  $\left|\int_{a}^{b}fg \, \mathrm d\alpha\right|=\left(\int_{a}^{b}\left|f\right|^{p}\, \mathrm d\alpha\right)^{\frac{1}{p}}\left(\int_{a}^{b}\left|g\right|^{q} \, \mathrm d\alpha\right)^{\frac{1}{q}}$ for any $p,q\ge1$ where $\frac{1}{p}+\frac{1}{q}=1$.
+% \[\text{In consideration of the first integral on the right-hand side, let }p = \frac{5}{2}\text{ and }q = \frac{5}{3}\text{ so that}\]
+\begin{align*}
+\text{In consideration of the first integral }&\text{on the right-hand side, let }p = \frac{5}{2}\text{ and }q = \frac{5}{3}\text{ so that,}\\
+\int_{0}^{1}x^{3}\left(f\left(x\right)\right)^{2}\, \mathrm d x&\le\left(\int_{0}^{1}\left(x^{3}\right)^{\frac{5}{3}}\, \mathrm d x\right)^{\frac{3}{5}}\left(\int_{0}^{1}\left(\left(f\left(x\right)\right)^{2}\right)^{\frac{5}{2}}\, \mathrm d x\right)^{\frac{2}{5}}\\
+&=\left(\frac{1}{6}\right)^{\frac{3}{5}}\left(\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x\right)^{\frac{2}{5}},\\
+\implies \left(\int_{0}^{1}f\left(x\right)^{5}\, \mathrm d x\right)^{\frac{2}{5}}&\ge(6)^{\frac{3}{5}}\left(\int_{0}^{1}x^{3}\left(f\left(x\right)\right)^{2}\, \mathrm d x\right).
+\end{align*}
+\begin{align*}
+\text{Let }p = \frac{5}{3}\text{ and }q = \frac{5}{2}\text{ so that,}\\
+\int_{0}^{1}x^{2}\left(f\left(x\right)\right)^{3}\, \mathrm d x&\le\left(\int_{0}^{1}\left(x^{2}\right)^{\frac{5}{2}}\, \mathrm d x\right)^{\frac{2}{5}}\left(\int_{0}^{1}\left(\left(f\left(x\right)\right)^{3}\right)^{\frac{5}{3}}\, \mathrm d x\right)^{\frac{3}{5}}\\
+&=\left(\frac{1}{6}\right)^{\frac{2}{5}}\left(\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x\right)^{\frac{3}{5}},\\ \implies \left(\int_{0}^{1}f\left(x\right)^{5}\, \mathrm d x\right)^{\frac{3}{5}}
+&\ge\left(6\right)^{\frac{2}{5}}\left(\int_{0}^{1}x^{2}\left(f\left(x\right)\right)^{3}\, \mathrm d x\right).
+\end{align*}
+Since these values are the maximum that the integrals being multiplied can be, they can be substituted into the original inequality:
+\begin{align*}
+\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x&=\left(\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x\right)^{\frac{2}{5}}\left(\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x\right)^{\frac{3}{5}}\\
+&\ge\left(6\right)^{\frac{3}{5}}\left(\int_{0}^{1}x^{3}\left(f\left(x\right)\right)^{2}\, \mathrm d x\right)\left(6\right)^{\frac{2}{5}}\left(\int_{0}^{1}x^{2}\left(f\left(x\right)\right)^{3}\, \mathrm d x\right)\\
+&=6\left(\int_{0}^{1}x^{3}f\left(x\right)^{2}\, \mathrm d x\right)\left(\int_{0}^{1}x^{2}f\left(x\right)^{3}\, \mathrm d x\right).
+% \int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x&\ge6\left(\left(\frac{1}{6}\right)^{\frac{3}{5}}\left(\frac{1}{6}\right)^{\frac{2}{5}}\left(\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x\right)^{\frac{2}{5}}\left(\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x\right)^{\frac{3}{5}}\right)\\
+% \int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x&\ge\int_{0}^{1}\left(f\left(x\right)\right)^{5}\, \mathrm d x
+\end{align*}
+\section*{Open Form solution}
+This result can be generalized to $\int_{0}^{1}f(x)^{n+m} \, \mathrm d x$ for $n,m\in\mathbb Z_{\ge 0}$:
+\[\int_{0}^{1}f(x)^{m+n}\, \mathrm d x\ge\left(m+n+1\right)\left(\int_{0}^{1}f(x)^{m}x^{n}\, \mathrm d x\right)\left(\int_{0}^{1}f(x)^{n}x^{m}\, \mathrm d x\right)\].
+\begin{align*}
+    \text{Let $p=\frac{m+n}{m}$, $q=\frac{m+n}{n}$ so that,}\\
+    \int_{0}^{1}f\left(x\right)^{m}x^{n}\, \mathrm d x&\le\left(\int_{0}^{1}\left(f\left(x\right)^{m}\right)^{\frac{m+n}{m}}\, \mathrm d x\right)^{\frac{m}{m+n}}\left(\int_{0}^{1}\left(x^{n}\right)^{\frac{m+n}{n}}\, \mathrm d x\right)^{\frac{n}{m+n}},\\
+    &=\left(\int_{0}^{1}f\left(x\right)^{m+n}\, \mathrm d x\right)^{\frac{m}{m+n}}\left(\int_{0}^{1}x^{m+n}\, \mathrm d x\right)^{\frac{n}{m+n}},\\
+    \implies\left(\int_{0}^{1}f\left(x\right)^{m+n}\, \mathrm d x\right)^{\frac{m}{m+n}}&\ge\left(\int_{0}^{1}f\left(x\right)^{m}x^{n}\, \mathrm d x\right)\left(m+n+1\right)^{\frac{n}{m+n}}.\\
+    % \text{Let $p=\frac{m+n}{n}$, $q=\frac{m+n}{m}$ so that}\\
+    % \int_{0}^{1}f\left(x\right)^{n}x^{m}&\le\left(\int_{0}^{1}\left(f\left(x\right)^{n}\right)^{\frac{m+n}{n}}\right)^{\frac{n}{m+n}}\left(\int_{0}^{1}\left(x^{n}\right)^{\frac{m+n}{m}}\right)^{\frac{m}{m+n}}\\
+    % \int_{0}^{1}f\left(x\right)^{n}x^{m}&\le\left(\int_{0}^{1}f\left(x\right)^{m+n}\right)^{\frac{n}{m+n}}\left(\int_{0}^{1}x^{m+n}\right)^{\frac{m}{m+n}}\\
+    % \int_{0}^{1}f\left(x\right)^{n}x^{m}&\le\left(\int_{0}^{1}f\left(x\right)^{m+n}\right)^{\frac{n}{m+n}}\left(\frac{1}{m+n+1}\right)^{\frac{m}{m+n}}
+\end{align*}
+\begin{align*}
+\text{}\int_{0}^{1}f\left(x\right)^{n+m}\, \mathrm d x&=\left(\int_{0}^{1}f\left(x\right)^{n+m}\, \mathrm d x\right)^{\frac{n}{m+n}}\left(\int_{0}^{1}f\left(x\right)^{n+m}\, \mathrm d x\right)^{\frac{m}{m+n}}\\
+    &\ge\left(\left(m+n+1\right)^{\frac{m}{m+n}}\int_{0}^{1}f(x)^{n}x^{m}\, \mathrm d x\right)\left(\left(m+n+1\right)^{\frac{n}{m+n}}\int_{0}^{1}f(x)^{m}x^{n}\, \mathrm d x\right)\\
+    &=\left(m+n+1\right)\left(\int_{0}^{1}f(x)^{n}x^{m}\, \mathrm d x\right)\left(\int_{0}^{1}f(x)^{m}x^{n}\, \mathrm d x\right)
+\end{align*}
+\[\text{Therefore: }\int_{0}^{1}f(x)^{m+n}\, \mathrm d x\ge\left(m+n+1\right)\left(\int_{0}^{1}f(x)^{n}x^{m}\, \mathrm d x\right)\left(\int_{0}^{1}f(x)^{m}x^{n}\, \mathrm d x\right)\].

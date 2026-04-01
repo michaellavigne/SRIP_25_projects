@@ -1,0 +1,27 @@
+
+\chapter{College Mathematics Journal \#1299}
+\begin{center}
+{
+  Helada Katute\\
+  \texttt{katute26h@ncssm.edu}
+}
+\end{center}
+
+\section*{Problem Statement}
+\textbf{1299.} \textit{Proposed by Tran Quang Hung, High School for Gifted Students, Vietnam National University, Hanoi, Vietnam} Let $ABC$ be a triangle with altitudes $AD$, $BE$, and $CF$ ($D$, $E$, and $F$ lie on the lines $BC$, $CA$, and $AB$, respectively). For a point $P$ in the plane containing $ABC$, prove that $\frac{PD}{AD}+\frac{PE}{BE}+\frac{PF}{CF} \ge 1$.
+
+\section*{Solution}
+
+Let the perpendicular distances from $P$ to sides $BC,AC,$ and $AB$ be named $d_a,d_b,$ and $d_c$, respectively.\\
+
+%using p to divide triangle abc into three triangles using p, we have the following area equation
+Using $P$ to divide $ABC$ into three triangles creates the following area equation: $$A_{ABC}=A_{BCP}+A_{ACP}+A_{ABP}$$
+The area of a smaller triangle can be found using a side length of $ABC$ and the perpendicular corresponding to it. This area can then be compared to the area of $ABC$ using the same base. Using this, we can divide the previous equation by the area of $ABC$:
+$$\frac{A_{ABC}}{A_{ABC}} =\frac{A_{BCP}}{A_{ABC}}+\frac{A_{ACP}}{A_{ABC}}+\frac{A_{ABP}}{A_{ABC}}$$
+
+$$\frac{A_{BCP}}{A_{ABC}}= \frac{\frac{1}{2}ad_a}{\frac{1}{2}aAD}=\frac{d_a}{AD}$$
+
+$$1=\frac{\frac{1}{2}ad_a}{\frac{1}{2}aAD}+\frac{\frac{1}{2}bd_b}{\frac{1}{2}bBE}+\frac{\frac{1}{2}cd_c}{\frac{1}{2}cCF}$$
+$$1=\frac{d_a}{AD}+\frac{d_b}{BE}+\frac{d_c}{CF}$$
+
+\noindent{} Any line drawn from $P$ to a side will be at least the length of the perpendicular, therefore $$\frac{PD}{h_!}\ge \frac{d_a}{AD}, , $$ so the sum of these ratios must be $\ge 1$

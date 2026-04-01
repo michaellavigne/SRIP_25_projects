@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amsthm}
+\chapter{Mathematics Magazine \#2218}
+\begin{center}
+Michael Lavigne \\ \texttt{michael.lavigne@ncssm.edu}
+\end{center}
+
+
+\section*{Problem Statement}
+
+\textit{Proposed by Ángel Plaza, Universidad de Las Palmas de Gran Canaria, Las Palmas, Spain.}
+\vspace{5mm}
+
+Show that $\ds
+\sum_{n=1}^{\infty} \frac{1}{n}\left(\frac{1}{n}-\frac{1}{n+2}+\frac{1}{n+4}-\cdots\right)=\frac{11 \pi^2+12(\ln 2)^2}{96}$.
+
+\vspace{5mm}
+
+\begin{proof}
+\noindent
+Consider the desired series over odd $n$ only. 
+
+\begin{align*}
+S_{\text{odd}}=& 1\left(1-\frac{1}{3}+\frac{1}{5}- \cdots\right) 
++\frac 13\left(\frac{1}{3}-\frac{1}{5}+ \frac 17 - \cdots\right)
++\frac 15\left(\frac{1}{5}-\frac{1}{7}+ \frac 19 - \cdots\right) + \cdots
+\end{align*}
+
+Let $a_m = \frac{(-1)^{m+1}}{2m-1}$. By pulling out negative signs appropriately, the desired sum becomes equivalent to the ``upper-triangular sum'' $\ds\sum_{k\geq n} a_na_k$.
+
+\begin{align*}
+S_{\mathrm{odd}}= &\quad\frac 11 \bigg(\frac11 - \frac{1}{3}+\frac{1}{5}- \frac 17 + \cdots\bigg)  \\
+&-\frac 13 \bigg(\phantom{\frac 11 }-\frac{1}{3}+\frac{1}{5}- \frac 17 - \cdots\bigg)  \\
+&+\frac15 \bigg(\phantom{\frac11 - \frac{1}{3} + \, }\frac{1}{5}- \frac 17 + \cdots\bigg) 
+= \sum_{n=1}^\infty a_n\left(\sum_{k=n}^\infty a_k\right) = \sum_{k\geq n} a_na_k
+\end{align*}
+
+Consider the square of the series $\sum_{m=1}^\infty a_m$. Our desired sum $S_{odd}$ contains all of the terms on-and-above the ``diagonal'' of the square, and can be solved for as follows:
+
+\begin{align*}
+&\left(\sum_{m=1}^\infty a_m\right)^2 = 2\sum_{k\geq m} a_ka_m -  \sum_{m=1}^\infty (a_m)^2\\
+&\implies S_{\mathrm{odd}}=\sum_{k\geq m} a_ka_m = \frac 12 \left ( \left(\sum_{m=1}^\infty a_m\right)^2 + \sum_{m=1}^\infty (a_m)^2\right)
+\end{align*}
+
+Letting $b_m = \frac{(-1)^{m+1}}{2m}$, an identical argument shows that the even terms of the original series sum to 
+
+$$S_{\mathrm{even}} = \frac 12 \left ( \left(\sum_{m=1}^\infty b_m\right)^2 + \sum_{m=1}^\infty (b_m)^2\right)$$
+
+The two sums $\ds \sum_{m=1}^\infty a_m = \frac \pi 4$ and $\ds \sum_{m=1}^\infty b_m = \frac {\ln 2}{2}$ are well known. The two remaining sums $\ds \sum_{m\ds =1}^\infty (a_m)^2$ and $\ds \sum_{m=1}^\infty (b_m)^2$  are handily gotten from rearrangements of the Basel Problem. 
+
+\begin{align*}
+\sum_{m=1}^\infty (b_m)^2 = \sum_{m=1}^\infty \frac{1}{(2m)^2} &= \frac 14 \sum_{m=1}^\infty \frac{1}{(m)^2}\\
+&=\frac 14 \zeta(2) = \frac{\pi^2}{24}
+\end{align*}
+
+\begin{align*}
+\zeta(2) = \frac{\pi^2}{6} = \sum_{n=1}^\infty \frac 1{n^2} &= \sum_{m=1}^\infty \frac 1{(2m)^2} + \sum_{m=1}^\infty \frac 1{(2m+1)^2} \\ 
+&= \frac{\pi^2}{24} + \sum_{m=1}^\infty (a_n)^2 \\
+\implies& \sum_{m=1}^\infty (a_n)^2 = \frac{\pi^2}{6} - \frac{\pi^2}{24} = \frac{\pi^2}{8}
+\end{align*}
+
+Putting all the results together now proves the claim.
+
+\begin{align*}
+S = S_\mathrm{odd} + S_\mathrm{even} &= \frac 12 \left ( \left(\sum_{n=1}^\infty a_n\right)^2 + \sum_{n=1}^\infty (a_n)^2\right) + \frac 12 \left ( \left(\sum_{n=1}^\infty b_n\right)^2 + \sum_{n=1}^\infty (b_n)^2\right)\\
+&=\frac 12 \left ( \left(\frac{\ln 2}{2}\right)^2 + \frac{\pi^2}{24}\right) + \frac 12 \left ( \left(\frac{\pi}{4}\right)^2 + \frac{\pi^2}{8}\right)\\
+&=\frac{11 \pi^2+12(\ln 2)^2}{96}
+\end{align*}
+\end{proof}

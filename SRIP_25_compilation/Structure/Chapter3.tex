@@ -1,0 +1,35 @@
+% !TEX root = ../BookTemplate.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{College Mathematical Journal \#1293}
+
+\begin{center}
+Silas Munday, Oliver Cuellar, Kate Young, Hiresh Siddan \\ \texttt{munday26s@ncssm.edu, cuellar26o@ncssm.edu, young26k@ncssm.edu, siddan26h@ncssm.edu}
+\end{center}
+
+\section*{Problem Statement}
+\textbf{1293.}
+\textit{Proposed by Moubinool Omarjee, Lyc\'ee Henri IV High School, Paris, France.}
+
+Let $f:\left [0,1\right ]\to [0,\infty)$
+be a continuous function with $\displaystyle \int_{0}^{1}xf\left (x\right )\, \mathrm dx=1$. Prove that 
+
+$$\int_{0}^{1}f\left(x\right)dx+\int_{0}^{1}\sqrt{f\left(x\right)}dx+\int_{0}^{1}f^{2}\left(x\right)\sqrt{f\left(x\right)}dx\ge\frac{19}{5}.$$
+
+\section*{Solution}
+Since $f(x) \geq 0$, all three integrals on the left-hand side of the desired inequality must be non-negative. Therefore, if any one of the integrals is greater than or equal to \(\frac{19}{5}\), the claim will be proven.
+\\\\
+The integral inequality can be simplified to \\
+
+% \[\int_{0}^{1}f\left(x\right)dx+\int_{0}^{1}\sqrt{f\left(x\right)}dx+\int_{0}^{1}f^{2}\left(x\right)\sqrt{f\left(x\right)}dx\ge\frac{19}{5}\]
+\[\int_{0}^{1}f\left(x\right)dx+\int_{0}^{1}\left(f\left(x\right)\right)^{\frac{1}{2}}dx+\int_{0}^{1}\left(f\left(x\right)\right)^{\frac{5}{2}}dx\ge\frac{19}{5}.\]
+\\
+\\
+H{\"o}lder's inequality, which states $\left|\int_{a}^{b}fgdx\right|\leq\left(\int_{a}^{b}\left|f\right|^{p}dx\right)^{\frac{1}{p}}\left(\int_{a}^{b}\left|g\right|^{q}dx\right)^{\frac{1}{q}}$ for any $p,q\in[1,\infty)$ where $ \frac{1}{p}+\frac{1}{q}=1$, can be used to bound the individual integral $\int_{0}^{1}\left(f\left(x\right)\right)^{\frac{5}{2}}dx$. Letting $p=\frac{5}{2} $ and $ q=\frac{5}{3}$,
+
+% try to figure out how to get rid of the (1)
+\begin{align*}
+    1=\int_{0}^{1}xfdx&\le\left(\int_{0}^{1}f^{\frac{5}{2}}dx\right)^{\frac{2}{5}}\left(\int_{0}^{1}x^{\frac{5}{3}}dx\right)^{\frac{3}{5}}\\
+    &=\left(\int_{0}^{1}f^{\frac{5}{2}}dx\right)^{\frac{2}{5}}\left(\frac{3}{8}\right)^{\frac{3}{5}}.\\
+    \end{align*}
+
+Therefore, $\int_{0}^{1}f^{\frac{5}{2}}dx\ge\left(\left(\frac{8}{3}\right)^{\frac{3}{5}}\right)^{\frac{5}{2}}\approx 4.255$. Thus, this integral alone guarantees that the sum of integrals given in the problem must be greater than $\frac{19}{5} = 3.8$. 

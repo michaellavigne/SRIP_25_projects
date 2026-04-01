@@ -1,0 +1,42 @@
+\chapter{Mathematics Magazine \#2217}
+\begin{center}
+Pragathi Akula, Dylan Kavde, Ben Shifflet \\
+\textbf{akula26p@ncssm.edu, kavde26d@ncssm.edu, shifflet26b@ncssm.edu}
+\end{center}
+
+\section*{Problem Statement}
+\textbf{2217. }\textit{Proposed by H.A. SgagAli, Tehran, Iran.}\\
+Consider $n\ge3$ points in the plane with no three of them collinear. Let $n=n_1+\dots+n_m$ be a partition of $n$ with $n_i\ge3$. Prove that there exists a corresponding partition of the points into subsets of cardinality $n_i$ such that each subset is the set of vertices of a simple polygon, and the polygons are pairwise disjoint.
+\section*{Solution}
+We first describe a method to construct a simple polygon from $k$ points on the coordinate plane, where no pair of points share the same $y$-value, and no three of which are collinear.
+
+Find the point $P^*$ with the least $y$-value in the set of $k$ points. Rotate a ray emanating from $P^*$ counter-clockwise from $\theta=0$ to $\theta=\pi$. Draw an edge connecting $P^*$ to the first point encountered by the ray. Then, each time the ray encounters a point, draw an edge from that point to the previously encountered point. The last point encountered is then connected back to $P^*$. The polygon must be simple, since each edge occupies a unique polar sector with respect to $P^*$.
+
+\begin{figure}[h!]
+    \centering
+    \begin{minipage}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{images_2217/polar_sector.png}
+        \caption{A constructed $k$-gon}
+        \label{fig:enter-label}
+    \end{minipage}
+\end{figure}
+
+Now we construct a partition of the plane containing the given $n$ points such that we can apply the algorithm described above to produce non-intersecting polygons.
+
+Rotate the coordinate plane about the origin such that none of the $n\choose 2$ possible line segments formed between the $n$ points are horizontal. All points will then have a unique $y$-value. Take the $n_1$ points with the greatest $y$-values and place a horizontal line between the lowest of these points and the greatest of the remaining points. The half-plane above this horizontal line is the first element of the partition.
+
+Now take the $n_2$ points with the greatest $y$-values from the $n-n_1$ points below the first horizontal line. Draw a horizontal line between the lowest of these points and the greatest of the remaining points. The resulting horizontal strip of the plane contains $n_2$ points and is the second element of the partition.
+
+Repeat this for all $n_3,\dots,n_{m-1}$ points until the last horizontal line defines a half-plane below it that contains the final $n_m$ points. The resulting partition consists of half-planes and horizontal strips, all of which are convex. Each element of the partition contains a subset of the points for which we will draw a simple polygon.
+
+Apply the previously described algorithm of producing a $k$-gon to each element of the partition. Confining the construction of the polygons within the horizontal strips formed by the  process described above ensures that no polygons will intersect.
+
+\subsection*{Example}
+The following page shows an application of our methods to partition 16 points in the plane into sets of 5, 7, and 4 points, respectively:
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images_2217/composite_fig.png}
+    \label{fig:enter-label}
+\end{figure}

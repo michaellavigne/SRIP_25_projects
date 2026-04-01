@@ -1,0 +1,99 @@
+
+\chapter{Mathematics Magazine \#2213}
+\begin{center}
+  Helada Katute, Kavya Rajesh, and Sarah Zhou \\
+  \texttt{katute26h@ncssm.edu},
+  \texttt{rajesh26k@ncssm.edu},
+  \texttt{zhou26s@ncssm.edu}
+\end{center}
+
+\section*{Problem Statement}
+\textbf{2213.} \textit{Proposed by the Missouri State University Problem Solving Group, Missouri State University, Springfield, MO.} A cup is given by the equation $z = x^2+y^2$ with $0\le z \le 1$. The cup is filled with water and then slowly tilted, so the water flows out. At what angle from the vertical is exactly half the water left in the cup?
+\section*{Solution} 
+The cup's total volume is found by integrating the level disks $\pi(\sqrt{z})^2dz$:
+$$\pi\int_{0}^{1}(\sqrt{z})^2dz = \frac{\pi}{2}z^2\Bigg|_{0}^{1}=\frac{\pi}{2}.$$ The volume of water left in the cup after half is removed is $\frac{\pi}{4}$.\\
+
+\noindent A plane is used to simulate the tilting of the cup. Instead of calculating the volume of a tilted paraboloid, the paraboloid remains upright and the plane rotates, represented by the following equation,
+$$z=m(x-1)+1,$$
+\noindent where $m$ is the slope of the water surface to reach the lip of the cup at $(1,0,1)$. \\
+\noindent In order to find the boundaries of integration, the intersection of the cup and the water surface must be defined.
+$$m(x-1)+1 = x^2+y^2$$
+\noindent After simplifying, it becomes apparent that the intersection is a circle when orthogonally projected onto the $xy$-plane. 
+\begin{align*}
+mx-m+1&=x^2+y^2 \\
+0&=x^2-mx+y^2+m-1 \\
+0&=x^2-mx+\frac{m^2}{4}-\frac{m^2}{4}+y^2+m-1 \\
+0&=\left(x-\frac{m}{2}\right)^2+y^2-\left(\frac{m^2}{4}-m+1\right) \\
+\left(x-\frac{m}{2}\right)^2+\;y^2&=\left(\frac{m}{2}-1\right)^2.
+\end{align*}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.5\textwidth}
+\centering
+\includegraphics[width=0.7\linewidth]{images_2213/area of integration from the xz plane.png}
+\caption{Cross-section of the $xz$-plane}
+\label{fig:fig1}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}
+\centering
+\includegraphics[width=0.5\linewidth]{images_2213/intersection of plane and paraboloid.png}
+\caption{Shadow of the Plane-Paraboloid Intersection on the $xy$-plane}
+\label{fig:fig2}
+\end{minipage}
+\label{fig:two-figures}
+\end{figure}
+
+
+\noindent This equation represents all points $(x,y)$ where $z=x^2+y^2$ intersects with the plane $z=m(x-1)+1$. This circle has center $(\frac{m}{2},0)$ and radius $\frac{m}{2}-1$. In order to find the volume under the plane but still within the cup, the expression for a cross-section is integrated over the area of the circle of intersection.
+
+
+$$\iint m(x-1)+1-(x^2+y^2) \, d A$$
+
+\noindent Shifting the $y$ axis and the $z$ axis in the positive $x$ direction by $\frac{m}{2}$ preserves the radial symmetry of the integration area around the $z$ axis. The center of the circle changes from $(\frac{m}{2},0)$ to $(0,0)$, simplifying the final volume integral.
+
+
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.5\textwidth}
+\centering
+\includegraphics[width=\linewidth]{images_2213/diagram.png}
+\caption{Integration method of the volume}
+\label{fig:fig1}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}
+\centering
+\includegraphics[width=\linewidth]{images_2213/integration_axes.png}
+\caption{Integration method of the volume after shifting axes}
+\label{fig:fig2}
+\end{minipage}
+\label{fig:two-figures}
+\end{figure}
+
+
+\noindent The projected circle is represented as a bound of integration with polar coordinates: 
+$$0<\theta<2\pi,$$
+$$0<r<\frac{m}{2}-1.$$
+\noindent Because the circle's equation has changed to match the new origin location, the plane and cup must also be modified. The following equations represent the original paraboloid and plane adjusted for the translation of the axes.
+\begin{align*}
+    z&=\left(x+\frac{m}{2}\right)^2+y^2\\
+    z&=m\left(\left(x+\frac{m}{2}\right)-1\right)+1
+\end{align*}
+\noindent The following integral represents the volume of water remaining in the cup:
+$$\iint\limits_{A_c}\left(\left(m\left(\left(x+\frac{m}{2}\right)-1\right)+1\right)-\left(\left(x+\frac{m}{2}\right)^2+y^2\right)\right) dA$$
+$$=\int_{0}^{2\pi}\int_{0}^{1-\frac{m}{2}}\left(\left(m\left(\left(r\cos\theta+\frac{m}{2}\right)-1\right)+1\right)-\left(\left(r\cos\theta+\frac{m}{2}\right)^2+r^2\sin^2\theta\right)\right)rdrd\theta$$
+$$=\int_{0}^{2\pi}\int_{0}^{1-\frac{m}{2}}\left(\left(mr\cos\theta+\frac{m^2}{2}-m+1\right)-\left(r^2\cos^2\theta+mr\cos\theta+\frac{m^2}{4}+r^2\sin^2\theta\right)\right)rdrd\theta$$
+$$=\int_{0}^{2\pi}\int_{0}^{1-\frac{m}{2}}\left(\left(\frac{m^4}{4}-m+1\right)-r^2\left(\cos^2\theta+\sin^2\theta\right)\right)rdrd\theta$$
+$$=\int_{0}^{2\pi}\int_{0}^{1-\frac{m}{2}}\left(r\left(1-\frac{m}{2}\right)^2-r^3\right)drd\theta$$
+$$=\int_{0}^{2\pi}\left(\frac{r^2}{2}\left(1-\frac{m}{2}\right)^2-\frac{r^4}{4}\right)\Bigg|^{1-\frac{m}{2}}_{0}d\theta=\int_{0}^{2\pi}\left(\frac{\left(1-\frac{m}{2}\right)^4}{2}-\frac{\left(1-\frac{m}{2}\right)^4}{4}\right)d\theta$$
+$$=\frac{1}{4}\left[\left(1-\frac{m}{2}\right)^4\theta\right]\Bigg|^{2\pi}_{0}=\frac{\pi}{2}\left(1-\frac{m}{2}\right)^4$$
+
+\noindent Setting the expression above equal to half of the cup's volume yields the slope of the plane.\\
+$$\frac{\pi}{2}\left(\frac{m}{2}-1\right)^4=\frac{\pi}{4}$$
+$$m=2\pm2\sqrt[4]{\frac{1}{2}}$$
+Because the slope of the paraboloid at $(1,0,1)$ is 2, we want the smaller of the two.
+$$m = 2\left(1-\sqrt[^4]{\frac{1}{2}}\right).$$
+\noindent The angle between the vertical and the cup's center axis at the moment that the water the cup holds is half its volume is therefore 
+$$\phi=\tan^{-1}\left(2-2\sqrt[4]{\frac{1}{2}}\right)$$
+or about $17.7^{\circ}$.

@@ -1,0 +1,28 @@
+
+\chapter{American Mathematical Monthly \#12510}
+\begin{center}
+{
+  Kavya Rajesh\\ 
+  \texttt{rajesh26k@ncssm.edu}
+}
+\end{center}
+
+
+\section*{Problem Statement}
+\textbf{12510.} \textit{Proposed by Hideyuki Ohtsuka, Saitama, Japan.} For $c>0$ and $n\ge1$, let $$R_n(c)=\sqrt{c+\sqrt{c+\sqrt{c+\ldots+\sqrt{c}}}}$$ with $n$ radicals. Evaluate \[ \lim_{n\to\infty} \sum_{k=1}^{n}\prod_{j=k}^{n}\frac{1}{R_j(c)}. \]
+\section*{Solution}
+Let $\displaystyle S_n(c)=\sum_{k=1}^{n}\prod_{j=k}^{n}\frac{1}{R_j(c)}.$ \\
+We have $$S_n(c)=\frac{1+R_1(c)+R_1(c)R_2(c)+R_1(c)R_2(c)R_3(c)+\ldots+R_1(c)R_2(c)\ldots R_{n-2}(c)R_{n-1}(c)}{R_1(c)R_2(c)\ldots R_{n-1}(c)R_n(c)} .$$
+We use two equations to manipulate $S_n(c)$ into telescoping: $$R_1(c)\cdot\sqrt{c}=c$$ $$R_n(c)^2=R_{n-1}(c)+c.$$
+First, multiply $S_n(c)$ by $\sqrt{c}$ in the numerator and denominator: 
+$$S_n(c)=\frac{\sqrt{c}+c+cR_2(c)+cR_2(c)R_3(c)+\ldots+cR_2(c)R_3(c)\ldots R_{n-2}(c)R_{n-1}(c)}{cR_2(c)R_3(c)\ldots R_{n-1}(c)R_n(c)}.$$
+Substitute $\sqrt{c}+c=R_1(c)+c=R_2^2(c)$, and then divide by $R_2(c)$ in the numerator and denominator: $$S_n(c)=\frac{R_2(c)+c+cR_3(c)+cR_3(c)R_4(c)+\ldots cR_3(c)R_4(c)\ldots R_{n-2}(c)R_{n-1}(c)}{cR_3(c)R_4(c)\ldots R_{n-1}(c)R_n(c)}.$$
+Repeat this process. Substitute $R_2(c)+c=R_3^2(c)$, and divide by $R_3(c)$ in the numerator and denominator: $$S_n(c) = \frac{R_3(c)+c+cR_4(c)+cR_4(c)R_5(c)+\ldots+cR_4(c)R_5(c)\ldots R_{n-2}(c)R_{n-1}(c)}{cR_4(c)R_5(c)\ldots R_{n-1}(c)R_n(c)}.$$
+Each iteration of substitution and division will remove one term being added in the numerator and multiplied in the denominator, keeping the number of terms being added in the numerator equivalent to the number of terms being multiplied in the denominator. Therefore, the process is repeated until $S_n(c)$ telescopes:
+$$S_n(c)=\frac{R_{n-1}(c)+c}{cR_n(c)}=\frac{R_n^2(c)}{cR_n(c)}=\frac{R_n(c)}{c}.$$
+Then, take the limit as $n$ approaches infinity:
+\[ \lim_{n\to\infty}S_n(c)=\lim_{n\to\infty}\frac{R_n(c)}{c}= \frac{1}{c}\lim_{n\to\infty}R_n(c)=\frac{1}{c}\sqrt{c+\sqrt{c+\sqrt{c+\ldots}}}.\]
+Let $x =\sqrt{c+\sqrt{c+\sqrt{c+\ldots}}}$. Therefore, $x^2-c=x$. Solving for positive roots of $x$, we get $x=\frac{1+\sqrt{1+4c}}{2}$. Therefore, \[ \lim_{n\to\infty}S_n(c)=\frac{1+\sqrt{1+4c}}{2c}.\]
+
+\noindent This result has some notable properties. For example, let $y=f(c)=\frac{1+\sqrt{1+4c}}{2c}$. Using the unique rational structure of the inverse function, $f^{-1}(y)=\frac{1+y}{y^2}$, we can conclude that $f(c)$ is only rational when $c$ is of the form $m(m+1)$ where $m$ is rational. Substituting this into $f(c)$ gives $$f(m^2+m)=\frac{1+\sqrt{1+4m^2+4m}}{2m^2+2m}=\frac{2m+2}{m(2m+2)}=\frac{1}{m}.$$
+Additionally, $f(1)$ outputs the golden ratio $\frac{1+\sqrt{5}}{2}$.
